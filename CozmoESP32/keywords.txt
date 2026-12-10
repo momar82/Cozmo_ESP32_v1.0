@@ -1,0 +1,86 @@
+#######################################
+# Syntax Coloring Map For CozmoESP32
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+CozmoClient	KEYWORD1
+CozmoDisplay	KEYWORD1
+CozmoVision	KEYWORD1
+CozmoFace	KEYWORD1
+CubeInfo	KEYWORD1
+CubeDetection	KEYWORD1
+MotionResult	KEYWORD1
+LightState	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+begin	KEYWORD2
+attachWiFi	KEYWORD2
+connect	KEYWORD2
+startConnect	KEYWORD2
+update	KEYWORD2
+disconnect	KEYWORD2
+isConnected	KEYWORD2
+driveWheels	KEYWORD2
+driveArcade	KEYWORD2
+turnInPlaceAtSpeed	KEYWORD2
+moveLift	KEYWORD2
+moveHead	KEYWORD2
+setLiftHeight	KEYWORD2
+setHeadAngle	KEYWORD2
+stopAll	KEYWORD2
+driveDistanceMm	KEYWORD2
+turnAngleDeg	KEYWORD2
+clearPath	KEYWORD2
+resetOrigin	KEYWORD2
+enableStopOnCliff	KEYWORD2
+setHeadLight	KEYWORD2
+setBackpackColor	KEYWORD2
+setBackpackRGB	KEYWORD2
+setBackpackPulse	KEYWORD2
+setBackpackBlink	KEYWORD2
+setBackpackWave	KEYWORD2
+setBackpackOff	KEYWORD2
+enableCubeDiscovery	KEYWORD2
+connectCube	KEYWORD2
+disconnectCube	KEYWORD2
+setCubeColor	KEYWORD2
+setCubePulse	KEYWORD2
+setCubeBlink	KEYWORD2
+setCubeSpin	KEYWORD2
+setCubeOff	KEYWORD2
+streamCubeAccel	KEYWORD2
+cubeInfo	KEYWORD2
+showFace	KEYWORD2
+showText	KEYWORD2
+clearScreen	KEYWORD2
+displayImage	KEYWORD2
+setVolume	KEYWORD2
+playHelloVoice	KEYWORD2
+playTone	KEYWORD2
+playChirp	KEYWORD2
+playBeep	KEYWORD2
+playAudioFrame	KEYWORD2
+enableCamera	KEYWORD2
+hasNewFrame	KEYWORD2
+getLatestFrame	KEYWORD2
+requestCameraCalibration	KEYWORD2
+detectCube	KEYWORD2
+detectMotion	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+FACE_NEUTRAL	LITERAL1
+FACE_HAPPY	LITERAL1
+FACE_SAD	LITERAL1
+FACE_ANGRY	LITERAL1
+FACE_SURPRISED	LITERAL1
+FACE_SLEEP	LITERAL1
+FACE_WINK	LITERAL1
+FACE_HEARTS	LITERAL1
+FACE_CONFUSED	LITERAL1
+FACE_QUESTION	LITERAL1

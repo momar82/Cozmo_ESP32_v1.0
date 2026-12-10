@@ -1,0 +1,14 @@
+# Build artifacts & IDE temp files
+*.bin
+*.elf
+*.map
+*.o
+*.d
+*.a
+build/
+.pio/
+.vscode/
+.DS_Store
+__pycache__/
+*.pyc
+/tmp/
