@@ -1,5 +1,24 @@
 # Changelog — Cozmo_ESP32_v1.0
 
+## v1.1.0 (2026-12-14)
+### Added
+- **Reusable `CozmoMKR1000` Arduino Library (`CozmoMKR1000/` + `releases/CozmoMKR1000-v1.1.zip`):**
+  - Full `CozmoMKRClient` C++ API for **Arduino MKR1000 WiFi** (`WiFi101` + ATWINC1500 firmware `19.6.1`) with compile-time multi-board portability macros (`COZMO_USE_WIFININA`, `COZMO_USE_WIFIS3`, `COZMO_USE_WIFI_GENERIC`) supporting **MKR WiFi 1010**, **Nano 33 IoT**, **UNO R4 WiFi**, **Nano RP2040 Connect**, **Adafruit Feather M0 WiFi**, **ESP32 / Nano ESP32**, and **Raspberry Pi Pico W**.
+  - **Permanent SAMD21 Internal Flash Wi-Fi Storage (`WIFI_SAVE <ssid>|<pass>` / `CLEAR_WIFI`):** Stores Cozmo SSID & password in a checksum-verified 256-byte SAMD21 Flash row so credentials survive power-off and auto-connect directly to a new Cozmo on next boot.
+  - **320×240 On-Board Camera Streaming over MKR1000:** Paced `@F0`/`@FD`/`@F1` USB-CDC framing (~2.4–2.8 fps) with 100 ms camera ACK cadence and 600 ms incomplete-frame timeout.
+  - **BLE Cube Motion Counters (`moveCount`) & Smooth Lift Duration (`LIFT <mm> [durSec]`):** Monotonic `ObjectMoved (0xB4)` counter per cube slot + smooth 0.75–0.80 s pickup lift timing.
+- **6-Tab USB-Serial Web Tester + AI Vision & Autonomous Missions (`MKR1000WebTester/`):**
+  - Real-time **Cube 1 (Paperclip)**, **Cube 2 (Anglepoise Lamp)**, **Cube 3 (Deli Slicer)** QR recognition & **Charger Home** battery-marker recognition with live bounding boxes, distances, and bearings on Cozmo's camera feed alongside an optional overhead USB webcam.
+  - **Multi-Sensor Cube Carry Detection (`CubeCarryTracker`):** Combines BLE cube `moves` deltas, stationary lift-wiggle verification, camera ground-check, and firmware carry status to confirm carry success and identify the **exact carried Cube ID + BLE Slot + Factory ID**.
+  - **Autonomous Missions:** **Force Leave Charger** (`CLIFF 0` over dark dock lip), **Search for Charger**, **Search & Go To Charger (Auto-Dock)**, **Pick Up / Verify / Put Down Cube**, and **1-Click Full Delivery Demo**.
+  - **Live-RX Connection Watchdog:** Enforces fresh telemetry (`< 3.5 s`) and advancing Cozmo UDP `rx` packets (`< 4.5 s`), preventing false "connected" badges.
+- **Illustrated Documentation (`docs/MKR1000_API_AND_BOARDS.md`, `docs/MKR1000_WEB_TESTER_GUIDE.md`):** Architecture & autonomous workflow illustrations, 5 real hardware webpage captures, full C++ / Serial / REST API reference, and 10+ board compatibility matrix.
+
+### Fixed
+- **SAMD21 Stack Overflow Eliminated (`+12.8 KB` Headroom):** Bit-packed `CozmoDisplay` from `4,096 B` → `512 B`, trimmed `encode()` temp buffer to `1,024 B`, and trimmed `CAM_BUF_MAX` to `8 KB`, lifting free SRAM on MKR1000 from `10.1 KB` → **`18.3 KB` (56% free)** and eliminating hard-faults on `TEXT` commands.
+- **SAMD21 `newlib-nano` Float Parsing:** Replaced `sscanf("%f")` (disabled on SAMD21) with `strtod`-based `parseFloats()`.
+- **Zombie Static-IP Connection & Reliable OLED Retransmit:** Tear down Wi-Fi cleanly after 3 s UDP timeout / 4 s window stall, and cache OLED frames up to `512 B` in `unackedFrames_`.
+
 ## v1.0.0 (2026-12-10)
 ### Added
 - Complete **Anki / DDL Cozmo UDP protocol** library (`CozmoESP32`) tested against real Cozmo hardware (firmware `2381` and `2457`).

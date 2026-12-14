@@ -4,7 +4,8 @@
 
 ![Cozmo_ESP32_v1.0 Architecture](docs/images/cozmo/hero_architecture.png)
 
-[![Platform](https://img.shields.io/badge/Platform-ESP32%20(Arduino%20IDE)-00979D?style=flat-square)](docs/ARDUINO_IDE_TUTORIAL.md)
+[![Platform](https://img.shields.io/badge/Platforms-ESP32%20%7C%20Arduino%20MKR1000%20%7C%20WiFiNINA%20%7C%20UNO%20R4%20WiFi-00979D?style=flat-square)](docs/MKR1000_API_AND_BOARDS.md)
+[![Version](https://img.shields.io/badge/Release-v1.1.0-0ea5e9?style=flat-square)](CHANGELOG.md)
 [![Firmware](https://img.shields.io/badge/Cozmo%20Firmware-2381%20%E2%80%93%202457-22c55e?style=flat-square)](CHANGELOG.md)
 [![STEM Curriculum](https://img.shields.io/badge/STEM%20Lessons-13%20%C3%97%2090%20min%20(G10%20%26%20G11)-a855f7?style=flat-square)](teaching/README.md)
 [![Unit Tests](https://img.shields.io/badge/Protocol%20Tests-64%2F64%20Passing-38bdf8?style=flat-square)](CozmoESP32/test/test_protocol.cpp)
@@ -18,7 +19,8 @@ This repository is organized into **two core sections** for both **Arduino/ESP32
 
 | Pillar | Who It's For | Start Here |
 | :--- | :--- | :--- |
-| 🛠️ **[Part 1: Technical — Cozmo API for Arduino / ESP32 Development](#part-1-technical--cozmo-api-for-arduino--esp32-development)** | Makers, embedded developers & robotics engineers | **[Arduino IDE Tutorial](docs/ARDUINO_IDE_TUTORIAL.md)** · **[API Reference](docs/API_REFERENCE.md)** · **[Visual Functions Guide](docs/FUNCTIONS_GUIDE.md)** · [`CozmoESP32-v1.0.zip`](releases/CozmoESP32-v1.0.zip) |
+| 🛠️ **[Part 1: Technical — ESP32 Cozmo API & Hotspot Demo](#part-1-technical--cozmo-api-for-arduino--esp32-development)** | ESP32 developers & makers wanting dual-mode Wi-Fi hotspot | **[Arduino IDE Tutorial](docs/ARDUINO_IDE_TUTORIAL.md)** · **[ESP32 API Reference](docs/API_REFERENCE.md)** · **[Visual Functions Guide](docs/FUNCTIONS_GUIDE.md)** · [`CozmoESP32-v1.0.zip`](releases/CozmoESP32-v1.0.zip) |
+| ⚡ **[NEW v1.1: Arduino MKR1000 + Multi-Board API & USB-Serial AI Web Tester](#new-in-v110--arduino-mkr1000--multi-board-api-ai-vision--cube-carry)** | Arduino MKR1000, MKR WiFi 1010, Nano 33 IoT, UNO R4 WiFi, Pico W users | **[MKR1000 API & Compatible Boards](docs/MKR1000_API_AND_BOARDS.md)** · **[Illustrated USB-Serial Web Tester Guide](docs/MKR1000_WEB_TESTER_GUIDE.md)** · [`CozmoMKR1000-v1.1.zip`](releases/CozmoMKR1000-v1.1.zip) |
 | 🎓 **[Part 2: Teaching Materials — 13-Lesson STEM Curriculum (Grade 10 & 11)](#part-2-teaching-materials--complete-stem-curriculum-13--90-min-lessons)** | STEM teachers, high school labs & robotics competitions | **[Curriculum Hub & Teacher Guide](teaching/README.md)** · **[Start Lesson 01](teaching/lessons/Lesson_01_Arduino_IDE_Setup.md)** |
 
 ---
@@ -67,10 +69,43 @@ This repository is organized into **two core sections** for both **Arduino/ESP32
 ### Technical Documentation
 | Document | What You'll Find |
 | :--- | :--- |
+| **[MKR1000 API & Multi-Board Compatibility](docs/MKR1000_API_AND_BOARDS.md)** | **`CozmoMKRClient` C++ API**, USB-Serial & HTTP REST API, SAMD21 Flash Wi-Fi storage, and **10+ supported Arduino boards** (`MKR1000`, `MKR WiFi 1010`, `Nano 33 IoT`, `UNO R4 WiFi`, `Nano RP2040`, `ESP32`, `Pico W`) |
+| **[Illustrated MKR1000 Web Tester Guide](docs/MKR1000_WEB_TESTER_GUIDE.md)** | Real live screenshots of all 6 webpage tabs over USB Serial, AI Cube QR & Charger recognition, Cube Carry detection, Charger Auto-Dock & Flash Wi-Fi setup |
 | **[Arduino IDE Step-by-Step Tutorial](docs/ARDUINO_IDE_TUTORIAL.md)** | Screenshot-by-screenshot setup from Arduino IDE installation → `CozmoESP32-v1.0.zip` → Direct Code & Webpage Demo |
 | **[Visual Functions Guide](docs/FUNCTIONS_GUIDE.md)** | Illustrated reference of every Cozmo subsystem with C++ snippets and Webpage Demo usage |
-| **[Complete API Reference](docs/API_REFERENCE.md)** | Full C++ library API (`CozmoClient`, `CozmoDisplay`, `CozmoVision`), HTTP REST API (`/api/...`), and Serial CLI |
-| **[Changelog](CHANGELOG.md)** | Release notes, protocol verification details, and hardware bug fixes |
+| **[Complete ESP32 API Reference](docs/API_REFERENCE.md)** | Full C++ library API (`CozmoClient`, `CozmoDisplay`, `CozmoVision`), HTTP REST API (`/api/...`), and Serial CLI |
+| **[Changelog](CHANGELOG.md)** | Release notes (`v1.1.0` + `v1.0.0`), protocol verification details, and hardware bug fixes |
+
+---
+
+# NEW in v1.1.0 — Arduino MKR1000 + Multi-Board API, AI Vision & Cube Carry
+
+![Arduino MKR1000 to Cozmo USB-Serial Architecture](docs/images/mkr1000/mkr1000_usb_serial_architecture.png)
+
+Now you can run the full Cozmo robotics stack on an **Arduino MKR1000 WiFi** (and **10+ other Arduino Wi-Fi boards**) using the new **`CozmoMKR1000`** Arduino library (`releases/CozmoMKR1000-v1.1.zip`) and the companion **USB-Serial Web Tester (`MKR1000WebTester/`)**:
+
+### Highlights of the v1.1.0 Update
+- **Portable `CozmoMKR1000` C++ API & Multi-Board Support:** Works natively on **Arduino MKR1000** (`WiFi101` FW `19.6.1`), and switches with a **single `#define`** to **Arduino MKR WiFi 1010**, **Nano 33 IoT**, **Nano RP2040 Connect** (`COZMO_USE_WIFININA`), **Arduino UNO R4 WiFi** (`COZMO_USE_WIFIS3`), **ESP32 / Nano ESP32**, and **Raspberry Pi Pico W** (`COZMO_USE_WIFI_GENERIC`). 👉 **[Full Board Compatibility Matrix & API Reference](docs/MKR1000_API_AND_BOARDS.md)**
+- **Stack-Safe SAMD21 Architecture (`18.3 KB` Free SRAM):** Bit-packed `512 B` OLED framebuffer (`8×` smaller stack) + `8 KB` single-frame camera buffer (`2.4 fps` 320×240 stream over USB Serial with zero crashes across 62,000+ UDP packets).
+- **Permanent Flash Wi-Fi Configuration (`WIFI_SAVE`):** Save any new Cozmo's Wi-Fi Name & Password from the webpage (**📶 Wi-Fi Setup**) directly into SAMD21 internal Flash — **survives full MKR1000 power-off** and auto-connects directly to the new Cozmo on next boot!
+- **Real-Time Cube QR & Charger Home AI Vision:** Live labeled bounding boxes, distance (`mm`), and bearing (`°`) for **Cube 1 (Paperclip)**, **Cube 2 (Anglepoise Lamp)**, **Cube 3 (Deli Slicer)**, and **Charger Home** on Cozmo's live camera stream.
+- **Multi-Sensor Cube Carry Detection ("Which Cube is Carried?"):** Combines **BLE Light Cube accelerometer `moves` counters**, a **stationary lift-wiggle test**, and **camera ground-check** to verify carry success and report the **exact Cube ID + BLE Slot + Factory ID**.
+- **Autonomous Charger Control & Full Delivery Demo:** **Force Leave Charger** (`CLIFF 0` over dark dock lip), **Search for Charger**, **Search & Go To Charger (Auto-Dock)**, **Pick Up / Verify / Put Down Cube**, and **1-Click Full Delivery Demo**.
+- **Live-RX Connection Watchdog:** Requires both fresh telemetry and actively advancing Cozmo UDP `rx` packets so the UI never shows a stale/false connection.
+
+![Autonomous Cube Carry Detection and Charger Auto-Dock Pipeline](docs/images/mkr1000/cube_carry_and_charger_flow.png)
+
+### Live Hardware Screenshots (Webpage over USB Serial)
+
+| Real-Time Cube 3 AI Vision & Cube Carry Detection | Dual Cube 1 AI Vision & Charger Ramp Auto-Docking |
+| :---: | :---: |
+| ![Cube 3 AI Vision and Carry UI](docs/images/mkr1000/web_vision_cube3_and_carry.png) | ![Cube 1 Vision and Charger Docking](docs/images/mkr1000/web_vision_dual_cube1_and_docking.png) |
+
+| Full 8-Step Auto Test (4/4 BLE Cubes Verified) | Permanent MKR1000 Flash Wi-Fi & Live Serial Console |
+| :---: | :---: |
+| ![Full Auto Test Suite](docs/images/mkr1000/web_full_auto_test.png) | ![Flash Wi-Fi and Serial Console](docs/images/mkr1000/web_sensors_flash_wifi_serial.png) |
+
+👉 **[Read the Complete Illustrated USB-Serial Web Tester Guide →](docs/MKR1000_WEB_TESTER_GUIDE.md)**
 
 ### Quick Start (30 Seconds)
 1. Install **Arduino IDE 2.x** and add the **ESP32 by Espressif Systems** board package.
@@ -119,22 +154,32 @@ A complete, classroom-ready **13-lesson STEM robotics course** designed for **90
 
 ```text
 Cozmo_ESP32_v1.0/
-├── README.md                          # Project overview: Technical API + STEM Curriculum
+├── README.md                          # Project overview: ESP32 + MKR1000 API + STEM Curriculum
 ├── LICENSE                            # MIT License
-├── CHANGELOG.md                       # Version history & key fixes
-├── CozmoESP32/                        # [TECHNICAL] Reusable Arduino Library (C++ / ESP32)
+├── CHANGELOG.md                       # Version history (v1.1.0 & v1.0.0) & key fixes
+├── CozmoESP32/                        # [ESP32] Reusable Arduino Library (C++ / Dual-Mode Wi-Fi)
 │   ├── src/                           # CozmoESP32.h, Client, Protocol, Display, Font, Audio, Vision
 │   ├── examples/                      # 10 compile-verified Arduino IDE examples (01–10)
 │   └── test/test_protocol.cpp         # 64 golden byte-level C++ unit tests
-├── CozmoHotspotController/            # [TECHNICAL] All-in-one Webpage Demo + Hotspot + Web OTA sketch
-├── releases/CozmoESP32-v1.0.zip       # [TECHNICAL] 1-click Arduino IDE "Add .ZIP Library" package
-├── docs/                              # [TECHNICAL] API Reference, Functions Guide, IDE Tutorial & Images
+├── CozmoHotspotController/            # [ESP32] All-in-one Dual-Mode Webpage Demo + Hotspot + Web OTA
+├── CozmoMKR1000/                      # [MKR1000 & MULTI-BOARD] Portable Arduino Library (WiFi101/NINA/S3/WiFi)
+│   ├── src/                           # CozmoMKR1000.h, CozmoMKRClient, bit-packed CozmoDisplay, Protocol, Audio
+│   └── examples/                      # 01_MKR1000_FullController (Flash Wi-Fi + Cam) & 02_QuickStart_HelloDrive
+├── MKR1000WebTester/                  # [USB-SERIAL WEB UI] 6-Tab Web Tester + PyCozmo AI Vision & Missions
+│   ├── cozmo_mkr_webapp.py            # Local HTTP/MJPEG server + USB-Serial bridge + Dual Cameras
+│   ├── cozmo_vision_missions.py       # Cube 1/2/3 & Charger Home vision + Carry Detector + Auto-Dock
+│   └── requirements.txt               # Python dependencies
+├── releases/
+│   ├── CozmoESP32-v1.0.zip            # 1-click Arduino IDE ZIP library for ESP32
+│   └── CozmoMKR1000-v1.1.zip          # 1-click Arduino IDE ZIP library for MKR1000 & compatible boards
+├── docs/                              # Technical Guides, API References, Board Matrix & Live Screenshots
+│   ├── MKR1000_API_AND_BOARDS.md      # MKR1000 C++ / Serial / REST API + 10+ Compatible Boards Matrix
+│   ├── MKR1000_WEB_TESTER_GUIDE.md    # Illustrated USB-Serial Web Tester & Autonomous Missions Guide
+│   ├── API_REFERENCE.md               # ESP32 C++ & Hotspot REST API Reference
+│   ├── FUNCTIONS_GUIDE.md             # Visual Cozmo Subsystems Guide
+│   ├── ARDUINO_IDE_TUTORIAL.md        # Step-by-step Arduino IDE Setup Tutorial
+│   └── images/                        # Architecture diagrams, mission flows & live hardware captures
 └── teaching/                          # [TEACHING] Complete 13-Lesson STEM Curriculum (G10 Basic & G11 Adv)
-    ├── README.md                      # Curriculum Hub, Pacing Guide, Safety & Rubric
-    ├── lessons/                       # Lesson_01 through Lesson_13 (90-min STEM lesson plans)
-    └── media/
-        ├── images/                    # High-res STEM Banner, ESP32 Pinout & Cozmo Anatomy diagrams
-        └── gifs/                      # 13 custom animated GIFs (one tailored per lesson)
 ```
 
 ---
